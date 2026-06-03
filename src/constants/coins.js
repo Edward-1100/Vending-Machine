@@ -1,0 +1,3 @@
+const VALID_DENOMINATIONS = [5, 10, 25, 100, 200];
+
+module.exports = {VALID_DENOMINATIONS};

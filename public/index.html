@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Spontaneous Craving Satisfaction Machine</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Barlow+Condensed:wght@400;600;700;900&family=Barlow:wght@400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" id="theme-css" href="style.css"/>
+</head>
+<body>
+
+  <div class="scanline"></div>
+  <div class="noise"></div>
+
+  <div class="machine-wrapper">
+
+    <section class="panel panel-left" id="slot-panel">
+      <div class="panel-header">
+        <div class="status-light" id="status-light"></div>
+        <span class="panel-title">INVENTORY</span>
+        <span class="panel-sub" id="float-display">FLOAT: LOADING...</span>
+      </div>
+
+      <div class="slot-grid" id="slot-grid">
+      </div>
+
+      <div class="panel-footer">
+        <button class="btn btn-ghost" id="btn-history">HISTORY</button>
+        <button class="btn btn-ghost" id="btn-restock">RESTOCK</button>
+      </div>
+    </section>
+
+    <section class="panel panel-centre">
+
+      <div class="machine-face">
+        <div class="logo-block">
+          <div class="logo-text">SPONTANEOUS CRAVING</div>
+          <div class="logo-subtext">Satisfaction Machine</div>
+        </div>
+
+        <div class="display-screen" id="display-screen">
+          <div class="display-line" id="disp-line1">INSERT COINS</div>
+          <div class="display-line display-small" id="disp-line2">SELECT AN ITEM</div>
+          <div class="display-progress" id="disp-progress">
+            <div class="display-bar" id="disp-bar"></div>
+          </div>
+        </div>
+
+        <div class="coin-section">
+          <div class="coin-label">INSERT COIN</div>
+          <div class="coin-buttons">
+            <button class="coin-btn" data-cents="5" title="5¢ nickel">5¢</button>
+            <button class="coin-btn" data-cents="10" title="10¢ dime">10¢</button>
+            <button class="coin-btn" data-cents="25" title="25¢ quarter">25¢</button>
+            <button class="coin-btn" data-cents="100" title="$1 loonie">$1</button>
+            <button class="coin-btn" data-cents="200" title="$2 toonie">$2</button>
+          </div>
+          <button class="coin-btn coin-bad" data-cents="12" title="Bad coin">12¢ X</button>
+        </div>
+
+        <div class="action-section">
+          <button class="btn btn-confirm" id="btn-confirm" disabled>
+            CONFIRM PURCHASE
+          </button>
+          <button class="btn btn-cancel" id="btn-cancel" disabled>
+            X CANCEL / REFUND
+          </button>
+        </div>
+
+        <div class="tray" id="tray">
+          <div class="tray-label">COLLECTION TRAY</div>
+          <div class="tray-item" id="tray-item"></div>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="panel panel-right" id="log-panel">
+      <div class="panel-header">
+        <div class="status-light status-light-amber"></div>
+        <span class="panel-title">TRANSACTION LOG</span>
+      </div>
+      <div class="log-feed" id="log-feed">
+        <div class="log-entry log-info">System ready.</div>
+      </div>
+    </section>
+
+  </div>
+
+  <div class="modal-overlay" id="modal-history" hidden>
+    <div class="modal">
+      <div class="modal-header">
+        <span>TRANSACTION HISTORY</span>
+        <button class="modal-close" id="close-history">X</button>
+      </div>
+      <div class="modal-body" id="history-body"></div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="modal-restock" hidden>
+    <div class="modal">
+      <div class="modal-header">
+        <span>OPERATOR RESTOCK</span>
+        <button class="modal-close" id="close-restock">X</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label>Slot ID</label>
+          <input type="text" id="rs-slotId" placeholder="e.g. A1" maxlength="4"/>
+        </div>
+        <div class="form-group">
+          <label>Item Name</label>
+          <input type="text" id="rs-itemName" placeholder="e.g. Water"/>
+        </div>
+        <div class="form-group">
+          <label>Price (cents)</label>
+          <input type="number" id="rs-price" placeholder="75" min="25" max="500"/>
+        </div>
+        <div class="form-group">
+          <label>Add Stock</label>
+          <input type="number" id="rs-stock" placeholder="5" min="0"/>
+        </div>
+        <div class="form-group">
+          <label>Add Coins to Float</label>
+          <div class="coin-float-inputs">
+            <label>5¢ <input type="number" class="float-input" data-denom="5"   value="0" min="0"/></label>
+            <label>10¢ <input type="number" class="float-input" data-denom="10"  value="0" min="0"/></label>
+            <label>25¢ <input type="number" class="float-input" data-denom="25"  value="0" min="0"/></label>
+            <label>$1 <input type="number" class="float-input" data-denom="100" value="0" min="0"/></label>
+            <label>$2 <input type="number" class="float-input" data-denom="200" value="0" min="0"/></label>
+          </div>
+        </div>
+        <button class="btn btn-confirm" id="btn-do-restock">SUBMIT RESTOCK</button>
+        <div class="form-msg" id="restock-msg"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

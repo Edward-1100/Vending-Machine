@@ -1,0 +1,6 @@
+node_modules/
+vending.db
+vending.db-wal
+vending.db-shm
+*.db
+.env
